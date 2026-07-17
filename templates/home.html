@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}MediCare HMS — Home{% endblock %}
+{% block content %}
+<div class="p-5 mb-4 bg-white rounded-3 shadow-sm">
+  <h1 class="display-6 fw-bold">Welcome to MediCare Hospital</h1>
+  <p class="col-md-8 fs-5 text-muted">
+    Book appointments with our specialists, manage your medical records, and keep track
+    of your care — all in one place.
+  </p>
+  {% if not user.is_authenticated %}
+    <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-lg me-2">Register as Patient</a>
+    <a href="{% url 'accounts:login' %}" class="btn btn-outline-primary btn-lg">Login</a>
+  {% else %}
+    <a href="{% url 'accounts:dashboard' %}" class="btn btn-primary btn-lg">Go to Dashboard</a>
+  {% endif %}
+</div>
+
+<div class="row g-4">
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">🩺 Find a Doctor</h5>
+        <p class="card-text text-muted">Browse specialists by department and book a consultation.</p>
+        <a href="{% url 'doctors:doctor_list' %}" class="btn btn-sm btn-outline-primary">Browse Doctors</a>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">📅 Book Appointments</h5>
+        <p class="card-text text-muted">Schedule visits and track their status online.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">📋 Medical Records</h5>
+        <p class="card-text text-muted">Doctors keep diagnoses and prescriptions on file for every visit.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

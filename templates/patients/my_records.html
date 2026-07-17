@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}My Medical Records{% endblock %}
+{% block content %}
+<h3 class="mb-4">My Medical Records</h3>
+<div class="card shadow-sm">
+  <ul class="list-group list-group-flush">
+    {% for record in records %}
+      <li class="list-group-item">
+        <div class="d-flex justify-content-between">
+          <strong>{{ record.diagnosis }}</strong>
+          <span class="text-muted small">{{ record.created_at|date:"M d, Y" }}</span>
+        </div>
+        <div class="small text-muted">By {{ record.doctor|default:"—" }}</div>
+        {% if record.prescription %}<div class="mt-1"><strong>Prescription:</strong> {{ record.prescription }}</div>{% endif %}
+      </li>
+    {% empty %}
+      <li class="list-group-item text-muted">No records yet.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

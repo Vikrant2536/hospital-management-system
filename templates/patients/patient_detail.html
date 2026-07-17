@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}{{ patient }}{% endblock %}
+{% block content %}
+<h3>{{ patient }}</h3>
+<div class="row mt-3">
+  <div class="col-md-5">
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h5 class="card-title">Patient Info</h5>
+        <p><strong>DOB:</strong> {{ patient.date_of_birth|default:"—" }}</p>
+        <p><strong>Gender:</strong> {{ patient.get_gender_display|default:"—" }}</p>
+        <p><strong>Blood Group:</strong> {{ patient.blood_group }}</p>
+        <p><strong>Address:</strong> {{ patient.address|default:"—" }}</p>
+        <p><strong>Emergency Contact:</strong> {{ patient.emergency_contact_name|default:"—" }} {{ patient.emergency_contact_phone }}</p>
+        <p><strong>Allergies:</strong> {{ patient.known_allergies|default:"None recorded" }}</p>
+      </div>
+    </div>
+
+    {% if form %}
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">Add Medical Record</h5>
+        <form method="post">
+          {% csrf_token %}
+          {% for field in form %}
+            <div class="mb-3">
+              <label class="form-label">{{ field.label }}</label>
+              {{ field }}
+            </div>
+          {% endfor %}
+          <button type="submit" class="btn btn-primary">Save Record</button>
+        </form>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="col-md-7">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white">Medical History</div>
+      <ul class="list-group list-group-flush">
+        {% for record in records %}
+          <li class="list-group-item">
+            <div class="d-flex justify-content-between">
+              <strong>{{ record.diagnosis }}</strong>
+              <span class="text-muted small">{{ record.created_at|date:"M d, Y" }}</span>
+            </div>
+            <div class="small text-muted">By {{ record.doctor|default:"—" }}</div>
+            {% if record.prescription %}<div class="mt-1"><strong>Prescription:</strong> {{ record.prescription }}</div>{% endif %}
+            {% if record.notes %}<div class="mt-1"><strong>Notes:</strong> {{ record.notes }}</div>{% endif %}
+          </li>
+        {% empty %}
+          <li class="list-group-item text-muted">No medical records yet.</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

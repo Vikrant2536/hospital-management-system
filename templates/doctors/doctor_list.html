@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Find a Doctor{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h3>Our Doctors</h3>
+  <form method="get" class="d-flex gap-2">
+    <select name="department" class="form-select" onchange="this.form.submit()">
+      <option value="">All Departments</option>
+      {% for dept in departments %}
+        <option value="{{ dept.id }}" {% if selected_department == dept.id|stringformat:"s" %}selected{% endif %}>{{ dept.name }}</option>
+      {% endfor %}
+    </select>
+  </form>
+</div>
+
+<div class="row g-3">
+  {% for doctor in doctors %}
+  <div class="col-md-4">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">{{ doctor }}</h5>
+        <p class="text-muted mb-1">{{ doctor.department.name|default:"General Medicine" }}</p>
+        <p class="small mb-2">{{ doctor.qualification }} · {{ doctor.years_of_experience }} yrs experience</p>
+        <a href="{% url 'doctors:doctor_detail' doctor.pk %}" class="btn btn-sm btn-outline-primary">View Profile</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p class="text-muted">No doctors found.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}{{ doctor }}{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <h3>{{ doctor }}</h3>
+    <p class="text-muted">{{ doctor.department.name|default:"General Medicine" }}</p>
+    <hr>
+    <p><strong>Qualification:</strong> {{ doctor.qualification|default:"—" }}</p>
+    <p><strong>Experience:</strong> {{ doctor.years_of_experience }} years</p>
+    <p><strong>Consultation Fee:</strong> ${{ doctor.consultation_fee }}</p>
+    {% if doctor.available_from %}
+    <p><strong>Available:</strong> {{ doctor.available_from }} – {{ doctor.available_to }}</p>
+    {% endif %}
+    <p>{{ doctor.bio }}</p>
+
+    {% if user.is_authenticated and user.role == 'PATIENT' %}
+      <a href="{% url 'appointments:book_appointment' %}" class="btn btn-primary">Book Appointment</a>
+    {% elif not user.is_authenticated %}
+      <a href="{% url 'accounts:login' %}" class="btn btn-primary">Login to Book</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

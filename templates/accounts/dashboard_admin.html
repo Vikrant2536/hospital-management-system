@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<h3 class="mb-4">Admin Dashboard</h3>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-3">
+    <div class="card stat-card shadow-sm"><div class="card-body">
+      <div class="text-muted small">Doctors</div>
+      <div class="fs-3 fw-bold">{{ doctor_count|default:"—" }}</div>
+    </div></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card stat-card shadow-sm"><div class="card-body">
+      <div class="text-muted small">Patients</div>
+      <div class="fs-3 fw-bold">{{ patient_count|default:"—" }}</div>
+    </div></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card stat-card shadow-sm"><div class="card-body">
+      <div class="text-muted small">Total Appointments</div>
+      <div class="fs-3 fw-bold">{{ appointment_count|default:"—" }}</div>
+    </div></div>
+  </div>
+  <div class="col-md-3">
+    <div class="card stat-card shadow-sm"><div class="card-body">
+      <div class="text-muted small">Pending Appointments</div>
+      <div class="fs-3 fw-bold">{{ pending_appointments|default:"—" }}</div>
+    </div></div>
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-header bg-white">Recent Appointments</div>
+  <div class="table-responsive">
+    <table class="table mb-0 align-middle">
+      <thead><tr><th>Patient</th><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for appt in recent_appointments %}
+        <tr>
+          <td>{{ appt.patient }}</td>
+          <td>{{ appt.doctor }}</td>
+          <td>{{ appt.appointment_date }}</td>
+          <td>{{ appt.appointment_time }}</td>
+          <td><span class="badge bg-secondary">{{ appt.get_status_display }}</span></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="text-muted text-center py-3">No appointments yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
